@@ -1,38 +1,154 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Roboto Mono', monospace;
+  background-color: #0d0d0d; /* Fondo muy oscuro */
+  color: #f0f0f0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-height: 100vh;
+  /* Degradado estilo Energía Maldita */
+  background: radial-gradient(circle, #2a0a38 0%, #000000 100%);
+  padding: 20px;
+  border: 8px solid #4a0072;
 }
 
-.App-link {
-  color: #61dafb;
+.game-board {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* Espacio entre cartas y centro */
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  flex-wrap: wrap;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- ESTILOS DE LA CARTA (CONTENEDOR) --- */
+.player-card {
+  width: 280px;
+  background: rgba(20, 0, 40, 0.8);
+  border: 3px solid #8800ff;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 15px #4a0072;
+  transition: transform 0.3s ease;
 }
+
+.player-card.winner {
+  border-color: #00ff00;
+  box-shadow: 0 0 20px #00ff00;
+}
+
+/* Componentes internos de la carta */
+.score-display {
+  background: #000;
+  border: 1px solid #fff;
+  color: #ff0055;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  min-height: 30px;
+  text-align: center;
+  width: 80%;
+  font-family: 'Creepster', cursive;
+}
+
+.lives-container {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  letter-spacing: 5px;
+}
+.life-ok { color: #ff0000; text-shadow: 0 0 5px red; }
+.life-lost { color: #333; }
+
+.char-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  margin-bottom: 15px;
+  filter: contrast(1.2);
+}
+
+.stats-container {
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #d1c4e9;
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #444;
+  padding: 2px 0;
+}
+
+/* --- PANEL CENTRAL --- */
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  text-align: center;
+}
+
+.vs-logo {
+  font-family: 'Creepster', cursive;
+  font-size: 6rem;
+  color: #ff0000;
+  text-shadow: 0 0 10px #8800ff;
+  margin: 10px 0;
+}
+
+.battle-text {
+  font-size: 1.5rem;
+  color: #00ffea;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 10px;
+}
+
+.stat-highlight {
+  font-size: 2rem;
+  color: #ffeb3b;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* --- CONTROLES --- */
+.controls {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 12px 30px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.btn-fight { background: #6200ea; color: white; box-shadow: 0 4px 0 #3700b3; }
+.btn-resolve { background: #d50000; color: white; box-shadow: 0 4px 0 #9b0000; }
+.btn-reset { background: #00c853; color: white; }
+
+button:active { transform: translateY(4px); box-shadow: none; }
+button:disabled { background: #444; color: #888; box-shadow: none; cursor: not-allowed; }
