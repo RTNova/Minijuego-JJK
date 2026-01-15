@@ -1,13 +1,16 @@
 import React from 'react';
-// Importamos las piezas pequeñas
 import PlayerLives from './PlayerLives';
 import PlayerImage from './PlayerImage';
 import PlayerScore from './PlayerScore';
 import PlayerStats from './PlayerStats';
 
 const PlayerCard = ({ player, fase, statActiva, esGanador }) => {
+  
+  // LÓGICA: Si hay una estadística elegida (ej: 'fuerza'), buscamos cuánto tiene el personaje.
+  // Si no hay ninguna (null), el valor es 0.
+  const valorBase = statActiva ? player.stats[statActiva] : 0;
+
   return (
-    // 'winner' es una clase que definimos en el CSS para iluminar al ganador
     <div className={`player-card ${esGanador ? 'winner' : ''}`}>
       
       <PlayerLives vidas={player.vidas} />
@@ -18,9 +21,11 @@ const PlayerCard = ({ player, fase, statActiva, esGanador }) => {
         esGanador={esGanador}
       />
 
+      {/* AQUÍ ESTÁ EL CAMBIO: Le pasamos 'valorBase' al componente de puntuación */}
       <PlayerScore 
         dado={player.dado} 
         total={player.total} 
+        valorBase={valorBase}     
         fase={fase} 
       />
 
