@@ -12,9 +12,8 @@ import sukunaImg from './img/ryomenSukuna.webp';
 
 function App() {
   
-  /* * 1. CONFIGURACIÓN INICIAL
-   * Aquí definimos cómo empieza el juego: nombres, fotos y stats.
-   * Es como preparar el tablero antes de jugar.
+  /* *
+   * Aquí definimos las bases del juego: nombres, fotos y stats.
    */
   const INITIAL_GAME = {
     p1: {
@@ -35,9 +34,8 @@ function App() {
     }
   };
 
-  /* * 2. LA MEMORIA DEL JUEGO (ESTADOS)
-   * 'useState' es la memoria a corto plazo de la app.
-   * Si cambiamos estos valores, la pantalla se redibuja automáticamente.
+  /* *
+   * Con 'useState', modificamos en tiempo real.
    */
   const [p1, setP1] = useState(INITIAL_GAME.p1); // Estado del jugador 1
   const [p2, setP2] = useState(INITIAL_GAME.p2); // Estado del jugador 2
@@ -52,8 +50,8 @@ function App() {
   const [mensaje, setMensaje] = useState("");
 
 
-  /* * 3. FUNCIÓN: BOTÓN DE PELEA
-   * Se encarga de elegir aleatoriamente por qué van a luchar.
+  /* 
+   * Elegimos aleatoriamente por qué atributo se va a luchar.
    */
   const handlePelea = () => {
     const atributos = ['fuerza', 'tecnica', 'energia'];
@@ -71,8 +69,8 @@ function App() {
     setP2(prev => ({ ...prev, dado: 0, total: 0 }));
   };
 
-  /* * 4. FUNCIÓN: BOTÓN DE RESOLUCIÓN
-   * Aquí ocurre la magia matemática del juego.
+  /* *
+   * Aquí controlo la matemática del juego.
    */
   const handleResolucion = () => {
     // Generamos números aleatorios del 1 al 100
@@ -88,18 +86,18 @@ function App() {
     let vidas2 = p2.vidas;
     let msg = "";
 
-    // Comparamos quién sacó más puntuación
+    // Lógica de las rondas
     if (total1 > total2) {
       vidas2--; // Pierde vida Sukuna
-      msg = "¡Gojo impacta con Vacío Infinito!";
+      msg = "¡Gojo impacta con Vacío Púrpura!";
     } else if (total2 > total1) {
       vidas1--; // Pierde vida Gojo
       msg = "¡Sukuna usa Desmantelar!";
     } else {
-      msg = "¡Choque de Energías! Empate.";
+      msg = "¡Choque de dominios! Empate.";
     }
 
-    // Actualizamos la memoria (Estado) con los nuevos datos
+    // Actualizamos la memoria con los nuevos datos
     setP1(prev => ({ ...prev, dado: roll1, total: total1, vidas: vidas1 }));
     setP2(prev => ({ ...prev, dado: roll2, total: total2, vidas: vidas2 }));
     
@@ -112,12 +110,12 @@ function App() {
       setFase('resultado');
       setMensaje(msg);
       
-      // ...y esperamos 2.5 segundos antes de limpiar el tablero para la siguiente ronda
+      // ...y esperamos 4 segundos antes de limpiar el tablero para la siguiente ronda
       setTimeout(() => {
         setFase('esperando');
         setStatActual(null);
         setMensaje("");
-      }, 2500);
+      }, 4000);
     }
   };
 
@@ -130,12 +128,12 @@ function App() {
     setMensaje("");
   };
 
-  /* * 5. LO QUE SE VE EN PANTALLA (RENDER)
-   * Aquí "pintamos" los componentes usando los datos de la memoria.
+  /* *
+   * Aquí mostramos los componentes usando los datos de la memoria.
    */
   return (
     <div className="app-container">
-      <h1 style={{ fontFamily: 'Creepster', color: '#fff', fontSize: '3rem', margin: '0 0 20px 0' }}>
+      <h1 style={{ fontFamily: 'Satoru Kaisen', color: '#fff', fontSize: '3rem', margin: '0 0 20px 0' }}>
         JUJUTSU KAISEN BATTLE
       </h1>
 
@@ -160,7 +158,7 @@ function App() {
         />
       </div>
 
-      {/* Botonera de abajo */}
+      {/* Botones de ronda */}
       <Controles 
         fase={fase} 
         onPelear={handlePelea} 
