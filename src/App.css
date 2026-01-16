@@ -1,4 +1,4 @@
-/* 1. DEFINIMOS LA FUENTE PERSONALIZADA */
+/* Definimos la fuente personalizada de la serie */
 @font-face {
   font-family: 'Satoru Kaisen';
   src: url('./fonts/SatoruKaisen.ttf') format('truetype');
@@ -6,17 +6,17 @@
   font-style: normal;
 }
 
-/* 2. ESTILOS GENERALES */
+/* Otras fuente sy estilos generales */
 body {
   margin: 0;
-  /* Usamos una pila de fuentes de sistema muy legibles (Arial, Verdana, etc.) */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #0d0d0d;
   color: #f0f0f0;
-  /* El fondo se mantiene igual */
-  background: radial-gradient(circle, #2a0a38 0%, #000000 100%);
-  padding: 20px;
-  border: 8px solid #4a0072;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./img/background.png'); 
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+  background-attachment: fixed; 
+  min-height: 100vh;
 }
 
 .app-container {
