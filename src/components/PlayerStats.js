@@ -1,5 +1,7 @@
 import React from 'react';
 
+// Componente que muestra las estadísticas del jugador durante el juego
+
 const PlayerStats = ({ stats, statActiva }) => {
   return (
     <div className="stats-container">

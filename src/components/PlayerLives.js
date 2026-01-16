@@ -1,5 +1,7 @@
 import React from 'react';
 
+// Componente que muestra las vidas del jugador
+
 const PlayerLives = ({ vidas }) => {
   return (
     <div className="lives-container">

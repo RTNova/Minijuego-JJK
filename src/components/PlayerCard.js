@@ -4,6 +4,8 @@ import PlayerImage from './PlayerImage';
 import PlayerScore from './PlayerScore';
 import PlayerStats from './PlayerStats';
 
+// Componente que muestra la tarjeta de un jugador durante el juego
+
 const PlayerCard = ({ player, fase, statActiva, esGanador }) => {
   
   // LÓGICA: Si hay una estadística elegida (ej: 'fuerza'), buscamos cuánto tiene el personaje.

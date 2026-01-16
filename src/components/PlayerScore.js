@@ -1,5 +1,6 @@
 import React from 'react';
 
+// Componente que muestra la puntuación del jugador durante el juego
 // Ahora recibimos "valorBase" también
 const PlayerScore = ({ dado, total, valorBase, fase }) => {
   return (

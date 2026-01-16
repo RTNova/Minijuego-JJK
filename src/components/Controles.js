@@ -1,5 +1,7 @@
 import React from 'react';
 
+// Componente de controles para el juego
+
 const Controles = ({ fase, onPelear, onResolver, onReiniciar }) => {
   return (
     <div className="controls">

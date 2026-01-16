@@ -1,5 +1,7 @@
 import React from 'react';
 
+// Componente que muestra el tablero central durante el juego
+
 const TableroCentral = ({ statActual, mensaje }) => {
   return (
     <div className="center-panel">

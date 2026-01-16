@@ -1,5 +1,7 @@
 import React from 'react';
 
+// Componente que muestra la imagen y el nombre del jugador
+
 const PlayerImage = ({ img, nombre, esGanador }) => {
   return (
     <div style={{ position: 'relative', width: '100%' }}>
