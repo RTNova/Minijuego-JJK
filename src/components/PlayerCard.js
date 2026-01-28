@@ -23,7 +23,7 @@ const PlayerCard = ({ player, fase, statActiva, esGanador }) => {
         esGanador={esGanador}
       />
 
-      {/* AQUÍ ESTÁ EL CAMBIO: Le pasamos 'valorBase' al componente de puntuación */}
+      {/* Le pasamos 'valorBase' al componente de puntuación */}
       <PlayerScore 
         dado={player.dado} 
         total={player.total} 
