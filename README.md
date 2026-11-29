@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Minijuego JJK
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Pequeño minijuego de RNG por turnos con temática de *Jujutsu Kaisen*, hecho con React. Dos luchadores se enfrentan tirando dados y gana el que consiga el total más alto en cada ronda.
 
-## Available Scripts
+## Cómo se juega
 
-In the project directory, you can run:
+1. En el menú de inicio pulsas empezar y eliges un luchador para cada jugador: Satoru Gojo, Ryomen Sukuna o Choso Kamo.
+2. Cada luchador tiene tres stats: **fuerza**, **técnica** y **energía**.
+3. En cada ronda se sortea qué stat cuenta. Cada jugador tira un dado de 1 a 100 y se le suma el stat elegido.
+4. El que tenga el total más alto quita una vida al otro. Cada jugador empieza con 3 vidas.
+5. Si la diferencia entre los dos totales es mayor de 60 se activa un **Destello Negro**: suena un efecto de sonido, sale un mensaje propio del personaje y el ganador recupera una vida (hasta un máximo de 3).
+6. La partida acaba cuando uno se queda sin vidas. Puedes reiniciar o volver al menú.
 
-### `npm start`
+## Tecnologías
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 19 con Create React App (`react-scripts`)
+- CSS propio, con una fuente personalizada (`SatoruKaisen`)
+- Estado con hooks (`useState`), sin librerías externas de estado
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Cómo ejecutarlo
 
-### `npm test`
+Necesitas Node.js instalado.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/RTNova/Minijuego-JJK.git
+cd Minijuego-JJK
+npm install
+npm start
+```
 
-### `npm run build`
+Se abre en `http://localhost:3000`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Otros comandos:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm test        # tests
+npm run build   # build de producción en /build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Estructura
 
-### `npm run eject`
+```
+src/
+├── App.js                 # navegación entre menú, selector y juego
+├── personajesData.js      # stats, imágenes y frases de cada personaje
+├── components/
+│   ├── MenuInicio.js
+│   ├── SelectorPersonajes.js
+│   ├── Juego.js           # lógica de las rondas y del Destello Negro
+│   ├── PlayerCard.js      # tarjeta de cada jugador (vidas, dado, total)
+│   ├── TableroCentral.js
+│   └── Controles.js
+├── fonts/
+└── img/
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Añadir un personaje
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Añade un objeto nuevo a la lista de `src/personajesData.js` con su imagen, sus stats, la frase de ataque, el mensaje de Destello Negro y un color. Aparece solo en el selector.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Ideas pendientes
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Más personajes y stats distintos por personaje.
+- Modo contra la máquina.
+- Desplegarlo en Vercel para jugarlo desde el móvil.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Proyecto hecho por diversión. Los personajes e imágenes pertenecen a sus autores originales.
